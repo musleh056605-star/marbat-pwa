@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brown: #392B24;
+  --color-gold: #C6A15B;
+  --color-gold-deep: #A8843F;
+  --color-background: #F8F6F2;
+  --color-sand: #F1EADF;
+  --color-divider: #E9E3D9;
+  --color-ink: #292522;
+  --color-muted: #8A7F76;
+  --color-success: #28865B;
+  --color-danger: #C8463D;
+  --color-info: #3A73C9;
+  --color-warning: #D99A1E;
+
+  --font-sans: "SF Pro Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-serif: "SF Pro Display", "Georgia", "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  body {
+    @apply bg-background text-ink min-h-dvh;
+  }
+
+  [dir="rtl"] {
+    text-align: right;
+  }
+
+  [dir="ltr"] {
+    text-align: left;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply w-full rounded-full bg-gradient-to-l from-gold to-gold-deep text-white font-semibold py-3.5 px-6
+           shadow-sm active:scale-[0.98] transition-transform duration-150
+           disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply rounded-full bg-sand text-brown font-medium py-2.5 px-5
+           active:scale-[0.98] transition-transform duration-150;
+  }
+
+  .card {
+    @apply bg-white rounded-3xl shadow-[0_2px_12px_rgba(41,37,34,0.06)] border border-divider/60;
+  }
+
+  .input-field {
+    @apply w-full rounded-2xl bg-sand/60 border border-divider px-4 py-3.5
+           text-ink placeholder:text-muted outline-none
+           focus:border-gold focus:ring-2 focus:ring-gold/20 transition;
+  }
+}
