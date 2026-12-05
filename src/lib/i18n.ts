@@ -1,0 +1,57 @@
+export type Lang = 'ar' | 'en'
+
+const dict = {
+  appName: { ar: 'مَرْبَط', en: 'MARBAT' },
+  appSubtitle: { ar: 'منصة إدارة المرابط والعناية بالخيل', en: 'Stable management & horse care' },
+  login: { ar: 'تسجيل الدخول', en: 'Sign in' },
+  email: { ar: 'البريد الإلكتروني', en: 'Email' },
+  password: { ar: 'كلمة المرور', en: 'Password' },
+  forgotPassword: { ar: 'نسيت كلمة المرور؟', en: 'Forgot password?' },
+  createAccount: { ar: 'إنشاء حساب', en: 'Create account' },
+  logout: { ar: 'تسجيل الخروج', en: 'Sign out' },
+  continue: { ar: 'متابعة', en: 'Continue' },
+  cancel: { ar: 'إلغاء', en: 'Cancel' },
+  save: { ar: 'حفظ', en: 'Save' },
+  loading: { ar: 'جاري التحميل...', en: 'Loading...' },
+  demoBadge: { ar: 'تجريبي', en: 'Demo' },
+  role_horse_owner: { ar: 'مالك خيل', en: 'Horse Owner' },
+  role_stable_owner: { ar: 'صاحب مربط', en: 'Stable Owner' },
+  role_staff: { ar: 'موظف', en: 'Staff' },
+  role_trainer: { ar: 'مدرب', en: 'Trainer' },
+  role_super_admin: { ar: 'مدير المنصة', en: 'Platform Admin' },
+  tab_home: { ar: 'الرئيسية', en: 'Home' },
+  tab_horses: { ar: 'خيولي', en: 'My Horses' },
+  tab_directory: { ar: 'دليل المرابط', en: 'Stables' },
+  tab_requests: { ar: 'طلباتي', en: 'Requests' },
+  tab_account: { ar: 'حسابي', en: 'Account' },
+  tab_dashboard: { ar: 'لوحة التحكم', en: 'Dashboard' },
+  tab_rooms: { ar: 'الغرف', en: 'Rooms' },
+  tab_stable_horses: { ar: 'الخيل', en: 'Horses' },
+  tab_stable_requests: { ar: 'الطلبات', en: 'Requests' },
+  tab_more: { ar: 'المزيد', en: 'More' },
+  greeting: { ar: 'مرحباً', en: 'Hello' },
+  prepareHorse: { ar: 'جهّز خيلي', en: 'Prepare my horse' },
+  activeBoarding: { ar: 'إيواء نشط', en: 'Active boarding' },
+  room: { ar: 'غرفة', en: 'Room' },
+  daysLeft: { ar: 'يوم متبقي', en: 'days left' },
+  noBoarding: { ar: 'لا يوجد إيواء نشط حالياً', en: 'No active boarding' },
+  myHorses: { ar: 'خيولي', en: 'My horses' },
+  stableDashboard: { ar: 'لوحة المربط', en: 'Stable Dashboard' },
+  monthlyRevenue: { ar: 'إيراد الشهر', en: 'Monthly revenue' },
+  occupancy: { ar: 'نسبة الإشغال', en: 'Occupancy' },
+  roomsMap: { ar: 'خريطة الغرف', en: 'Rooms map' },
+  available: { ar: 'متاحة', en: 'Available' },
+  occupied: { ar: 'مشغولة', en: 'Occupied' },
+  reserved: { ar: 'محجوزة', en: 'Reserved' },
+  maintenance: { ar: 'صيانة', en: 'Maintenance' },
+  welcomeBack: { ar: 'أهلاً بعودتك', en: 'Welcome back' },
+  signInSubtitle: { ar: 'سجّل دخولك لإدارة خيلك ومربطك', en: 'Sign in to manage your horses and stable' },
+  demoAccounts: { ar: 'حسابات للتجربة', en: 'Demo accounts' },
+  chooseRole: { ar: 'اختر دورك للتجربة', en: 'Choose a role to try' },
+} as const
+
+export type DictKey = keyof typeof dict
+
+export function L(key: DictKey, lang: Lang): string {
+  return dict[key]?.[lang] ?? key
+}
